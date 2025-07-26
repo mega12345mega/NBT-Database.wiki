@@ -1,0 +1,1 @@
+This module allows you to interface with both local and remote databases via a GUI. The `nbtdatabase-gui-<version>-all.jar` has all of the dependencies included, so it can be executed directly (`java -jar nbtdatabase-gui-<version>-all.jar`).
