@@ -60,3 +60,17 @@ Notes:
 * Data versions can take in a Minecraft version (1.21.4, 25w21a) IF you were connected to the internet when the program was launched
 * Author UUIDs don't have to have dashes (but if there is at least one dash, it must have all of them in the right spots)
 * Colors are 6 digit hex color codes with no # or 0x prefix
+
+# Passed Arguments
+Arguments passed when starting the CLI will be executed as commands, which can be used to start servers in a single command:
+```
+java -jar nbtdatabase-cli-<version>-all.jar "open local stuff.db" "server start 25560"
+```
+Note that later commands will not wait for the prior command to finish, only start:
+```
+# Works (database will process requests in order)
+java -jar nbtdatabase-cli-<version>-all.jar "open local stuff.db" "tag add foo FFAA00" "tag attach 123456789 foo"
+
+# Doesn't work (the CLI may close the connection before the database has returned a result)
+java -jar nbtdatabase-cli-<version>-all.jar "open local stuff.db" "entry list" "exit"
+```
