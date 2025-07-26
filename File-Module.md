@@ -1,3 +1,5 @@
+This module allows you to read and write to a `.db` file programmatically.
+
 # Example
 ```
 File file = new File("stuff.db");
