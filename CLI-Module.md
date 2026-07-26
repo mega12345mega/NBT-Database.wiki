@@ -36,7 +36,7 @@ This module allows you to interface with both local and remote databases via a C
     * `--author_username/-an=<query>`: Search by author username (looks for usernames containing the query)
     * `--tags/-g=<query>`: Search by comma separated tags (the tag names have to match exactly, but this will return entries with additional tags)
     * `--order/-o=<query>`: Specify the order of the results (name, nbt_length, data_version, author_uuid, author_username, created, modified)
-    * `--reversed_order/-r: Return results in the reverse order
+    * `--reversed_order/-r`: Return results in the reverse order
     * `--offset/-f=<offset>`: Skip a specific number of results, allowing you to see later entries if you are limited by the config's max_num_results
     * `--verbose/-v`: Show more information about the entries
 * `tag`:
