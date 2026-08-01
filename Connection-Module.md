@@ -1,6 +1,6 @@
 This module allows you to host and connect to a server. The server forwards requests to a `NBTDatabaseAccess`. You can browse entries in a server directly by entering the server's address into a browser (ie. Chrome, Firefox, etc.).
 
-**The standard port is 25560, which should be used whenever possible!**
+**The standard port is 28260, which should be used whenever possible!**
 
 # `NBTDatabaseAccess`
 This interface allows you to send requests to an `NBTDatabase`. See the [File Module](https://github.com/mega12345mega/NBT-Database/wiki/File-Module) for an example of the types of requests that can be made. Instead of returning values directly, all of the methods return a `CompletableFuture`. There are two implementations:
