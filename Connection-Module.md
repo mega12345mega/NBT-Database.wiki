@@ -12,3 +12,14 @@ This allows other people to connect to your database. (Note that you will need t
 * NBT Protocol: Indicated with the magic bytes 0x6E, 0x62, and 0x74 ("nbt" in ASCII). This is the protocol used internally by the `RemoteNBTDatabaseAccess`. The first packet must be a `ProtocolVersionPacket`.
 * HTTP (not upgraded): The server will return a website that only allows reading entries, not writing.
 * WebSocket (upgraded from HTTP): This allows for NBT Protocol over WebSocket. The magic bytes shouldn't be sent. Each WebSocket message is one NBT Protocol packet.
+
+# `AuthorizationManager`
+This interface allows requests to be rejected based on the user sending it. There are several implementations:
+* `AllowAuthorizationManager`: Allows all requests.
+* `PermissionAuthorizationManager`: Allows requests based on a `PermissionManager`.
+* `CachedAuthorizationManager`: Wraps `AuthorizationManager`s to cache the `AuthorizationCheck` objects.
+
+# `PermissionManager`
+This interface allows permissions to be granted for use by the `PermissionAuthorizationManager`. There are two implementations:
+* `GlobalPermissionManager`: Holds a `Set<String>` of granted permissions.
+* `UserMapPermissionManager`: Holds a `Set<String>` of global permissions along with a `Map<UUID, Map<String, Boolean>>` of user-specific tweaks.
