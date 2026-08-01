@@ -1,6 +1,10 @@
 This module allows you to interface with both local and remote databases via a CLI. The `nbtdatabase-cli-<version>-all.jar` has all of the dependencies included, so it can be executed directly (`java -jar nbtdatabase-cli-<version>-all.jar`).
 
 # Commands
+* `exit`: Closes everything and exits
+* `status`: Shows the current account, connection, and if a server is running
+* `login`: Gives a link to login to your Minecraft account
+* `logout`: Logs out of your Minecraft account
 * `create <file>`: Create a database file
   * `--overwrite/-o`: Overwrite the file if it already exists instead of returning an error
 * `open`:
@@ -65,7 +69,6 @@ This module allows you to interface with both local and remote databases via a C
   * `tag detach <entry> <tag>`: Detach a tag from an entry
 * `results`: View the internal entry results list, allowing you to include or exclude `--verbose` without sending another request
   * `--verbose/-v`: Show more information about the entries
-* `exit`: Closes everything and exits
 
 Notes:
 * Entry ids can take in `#<result index>` instead of having to supply the whole id
