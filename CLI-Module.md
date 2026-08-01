@@ -76,7 +76,7 @@ Notes:
 # Passed Arguments
 Arguments passed when starting the CLI will be executed as commands, which can be used to start servers in a single command:
 ```
-java -jar nbtdatabase-cli-<version>-all.jar "open local stuff.db" "server start 25560"
+java -jar nbtdatabase-cli-<version>-all.jar "open local stuff.db" "server start -f=config.yaml"
 ```
 Note that later commands will not wait for the prior command to finish, only start:
 ```
