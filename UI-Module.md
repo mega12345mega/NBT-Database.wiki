@@ -1,0 +1,1 @@
+This module contains a little bit of code for sharing between the `:cli` and `:gui` modules, while keeping the [RaphiMC/MinecraftAuth](https://github.com/RaphiMC/MinecraftAuth) dependency separated from the `:connection` module.
