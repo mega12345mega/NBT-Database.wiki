@@ -3,9 +3,21 @@ This module allows you to interface with both local and remote databases via a C
 # Commands
 * `create <file>`: Create a database file
   * `--overwrite/-o`: Overwrite the file if it already exists instead of returning an error
-* `open (local <file>) | (remote <ip> <port>)`: Open a database file or connect to a server
+* `open`:
+  * `open local <file>`: Open a database file
+  * `open remote <address>`: Connect to a server
+    * `--ssl/-s`: Use SSL, even if the address has `nbt://` instead of `nbts://`
 * `close`: Close the current database file or server connection
-* `server (start <port>) | stop`: Start or stop a server (the server will automatically be stopped if the connection it is hosting is closed)
+* `server`:
+  * `server start`: Start a server (see [Servers/Starting a Server/CLI](https://github.com/mega12345mega/NBT-Database/wiki/Servers#cli))
+    * `--port/-p`: The port to run the server on
+    * `--global_perms/-g`: A list of permissions to grant connecting users
+    * `--config_file/-f`: The YAML config file to use
+    * `--config/-c`: The config to use in modified YAML, overriding `--config_file`
+    * `--verbose/-v`: Print out the YAML that will be parsed to form the config
+  * `server stop`: Stop a server (the server will automatically be stopped if the connection it is hosting is closed)
+  * `server template <folder>`: Export the server template to a folder
+  * `server users`: Print out all of the users currently connected to the server
 * `config list | (<key> <value>)`: View the config or edit specific options
 * `entry`:
   * `entry add <name> <file> <type> <data_version> <author_uuid> <author_username>`: Add an entry
