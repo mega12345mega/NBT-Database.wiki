@@ -74,3 +74,7 @@ See the [Connection Module](https://github.com/mega12345mega/NBT-Database/wiki/C
     </tr>
   </tbody>
 </table>
+
+# Verified Flag
+
+The verified flag attached to all entries is intended to be used as a way to see if the author actually entered the entry into the database themself. The [default roles](https://github.com/mega12345mega/NBT-Database/wiki/Server-Permissions#default-roles) grant users the ability to verify their own entries, but not anyone else's (except for `admin`). Primarily this is intended to aid moderation, particularly when some users have the `contributor_anyone` role. Note that the `contributor_self` role requires users to verify their own entries when adding them.
