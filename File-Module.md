@@ -1,7 +1,7 @@
 This module allows you to read and write to a `.db` file programmatically.
 
 # Example
-```
+```java
 File file = new File("stuff.db");
 boolean newDatabase = !file.exists();
 
@@ -12,7 +12,7 @@ try (NBTDatabase database = new NBTDatabase(file)) { // Opens a database, creati
     
     long newEntryId = database.addEntry("New Entry", Files.readAllBytes(...), Entry.Type.ITEM, 123, UUID.fromString(...), "username", true);
     database.editEntry(newEntryId, Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty("new username"), Optional.empty());
-    Entry newEntry = database.getEntry(newEntryId);
+    Entry newEntry = database.getEntry(newEntryId).orElseThrow();
     List<Entry> entries = database.getEntries(new EntryFilter().filterByType(Entry.Type.ITEM), new EntryView().setOrder(EntryView.Order.NAME));
     database.removeEntry(entries.get(0).getId());
     
